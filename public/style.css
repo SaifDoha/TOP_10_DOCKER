@@ -1,0 +1,169 @@
+/* ========== Page ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f2f2f2;
+}
+
+/* ========== En-tête ========== */
+header {
+  text-align: center;
+  padding: 45px 20px 70px;
+  background: linear-gradient(180deg, #8b0000, #0d0d0d);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+}
+
+header p {
+  margin: 10px 0 0;
+  color: #bbb;
+}
+
+/* ========== Boutons des providers ========== */
+.boutons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 700px;
+  margin: -28px auto 35px;
+  padding: 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 40px;
+}
+
+.provider-btn {
+  padding: 10px 20px;
+  border: 1px solid #333;
+  border-radius: 30px;
+  background: #0d0d0d;
+  color: #ccc;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.provider-btn:hover {
+  border-color: #e50914;
+  color: white;
+}
+
+.provider-btn.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: white;
+}
+
+/* ========== Liste verticale des albums ========== */
+#liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== Ligne d'un album ========== */
+.album {
+  height: 120px;
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: 18px;
+  padding: 12px 18px 12px 12px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.album:hover {
+  transform: translateX(6px);
+  background: #222;
+}
+
+.album a:first-child {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+.album img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.album h3 {
+  grid-column: 2;
+  font-size: 16px;
+  margin: 0 0 4px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album p {
+  grid-column: 2;
+  margin: 0;
+  color: #e50914;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.album span {
+  grid-column: 2;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.album a:last-child {
+  grid-column: 3;
+  grid-row: 1 / 4;
+  align-self: center;
+  padding: 9px 16px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+  background: #e50914;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.album a:last-child:hover {
+  background: #b20710;
+}
+
+/* ========== Pied de page ========== */
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  padding: 40px 0 30px;
+}
+
+/* ========== Téléphone ========== */
+@media (max-width: 500px) {
+  .album a:last-child {
+    display: none;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
+}

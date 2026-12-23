@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 10 Albums</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎵 Top 10 Albums</h1>
+    <p>Les albums les plus écoutés, en direct depuis plusieurs plateformes</p>
+  </header>
+
+  <div class="boutons">
+    <button class="provider-btn active" onclick="selectionner(this, 'static')">JSON</button>
+    <button class="provider-btn" onclick="selectionner(this, 'apple')">Apple Music</button>
+    <button class="provider-btn" onclick="selectionner(this, 'audius')">Audius</button>
+  </div>
+
+  <main id="liste"></main>
+
+  <footer>Projet Docker · Node.js + Express</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
