@@ -1,34 +1,41 @@
+const Cache = require("./Cache");
+
 class MusicProvider {
-   constructor() {
-    this.cache = null;
-    this.dateCache = 0; //date de la derniere mise a jour du cache
-    this.dureeCache = 5 * 60 * 1000; //TTL 5 min
-  }
-
-  async recupererAlbums() { //abstarct pure 
-    throw new Error("La méthode recupererAlbums doit être implémentée");
-  }
- 
-  async charger(url, transformer) {  //tramsformer est un callback 
-     
-    if (this.cache !== null && Date.now() - this.dateCache < this.dureeCache) {
-      console.log("Données récupérées depuis le cache");
-      return this.cache;
+    constructor() {
+        this.cache = new Cache();
     }
 
-    try {
-      console.log("Récupération depuis la source :", url);
-      const response = await fetch(url); //objet js de type response
-      const data = await response.json();//objet js
-      this.cache = transformer(data).slice(0, 10);//stocker dans le cache
-      this.dateCache = Date.now();
-      return transformer(data).slice(0, 10); //normaliser les donnees
-
-    } catch (erreur) {
-      console.log("Erreur :", erreur.message);
-      return this.cache ?? []    
+    async recupererAlbums() {
+        throw new Error(
+            "La méthode recupererAlbums doit être implémentée"
+        );
     }
-  }
+
+    async charger(url, transformer) {
+        if (this.cache.estValide()) {
+            console.log("Données récupérées depuis le cache");
+            return this.cache.lire();
+        }
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Erreur HTTP : " + response.status);
+            }
+
+            const data = await response.json();
+            const albums = transformer(data).slice(0, 10);
+
+            this.cache.stocker(albums);
+
+            return albums;
+
+        } catch (erreur) {
+            console.log("Erreur :", erreur.message);
+            return this.cache.lire() ?? [];
+        }
+    }
 }
 
 module.exports = MusicProvider;
