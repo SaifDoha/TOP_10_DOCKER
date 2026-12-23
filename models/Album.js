@@ -8,4 +8,4 @@ class Album {
   }
 }
 
-module.exports = Album;
+module.exports = Album;//rendre la class accessible au autres fichiers

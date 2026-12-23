@@ -1,4 +1,5 @@
 class MusicController {
+
   constructor(musicService) {
     this.musicService = musicService;
   }
@@ -6,7 +7,7 @@ class MusicController {
   async getAppleAlbums(req, res) {
     try {
       const albums = await this.musicService.obtenirAlbums("apple");
-      res.json(albums);
+      res.json(albums);//renvoie les albums au format JSON au client
     } catch (erreur) {
       res.status(500).json({ erreur: erreur.message });
     }

@@ -5,8 +5,8 @@ const URL_APPLE = "https://rss.marketingtools.apple.com/api/v2/us/music/most-pla
 
 class AppleAdapter extends MusicProvider {
   async recupererAlbums() {
-    return this.charger(URL_APPLE, data =>
-      data.feed.results.map(a => new Album(
+    return this.charger(URL_APPLE, 
+      data => data.feed.results.map(a => new Album(
         a.name,
         a.artistName,
         a.artworkUrl100,
